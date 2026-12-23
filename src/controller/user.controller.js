@@ -1,4 +1,4 @@
-const User = require("../models/user.model");
+const User = require("../model/user.model");
 const asyncHandler = require("../utils/asyncHandler");
 
 exports.getAllUsers = asyncHandler(async (req, res) => {
@@ -15,7 +15,7 @@ exports.getUserById = asyncHandler(async (req, res) => {
 });
 
 exports.createUser = asyncHandler(async (req, res) => {
-    const existingUser = await User.getallUsers().then(users => users.find(u => u.email === req.body.email));
+    const existingUser = await User.getAllUsers().then(users => users.find(u => u.email === req.body.email));
     if (existingUser) {
         return res.status(400).json({ message: "Email already exists" });
     }

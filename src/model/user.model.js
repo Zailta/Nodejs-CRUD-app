@@ -1,6 +1,6 @@
 const { readDatabase, writeDatabase } =  require("../configuration/database");
 
-const {randonUUID} = require("crypto");
+const {randomUUID} = require("crypto");
 
 class UserModel {
     
@@ -18,7 +18,7 @@ class UserModel {
     static async createUser(userData) {
         const db = await readDatabase();
         const newUser = {
-            id: randonUUID(),
+            id: randomUUID(),
             ...userData,
             createdAt: new Date().toISOString(),    
             updatedAt: new Date().toISOString()

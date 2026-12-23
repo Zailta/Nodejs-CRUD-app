@@ -1,8 +1,8 @@
 const express = require('express');
 const router = express.Router();
-const UserController = require('../controllers/user.controller');
+const UserController = require('../controller/user.controller');
 const asyncHandler = require('../utils/asyncHandler');
-const validateUser = require('../middlewares/validateUser.middleware');
+const validateUser = require('../middlewares/validate.middleware');
 
 router.get('/', asyncHandler(UserController.getAllUsers));
 router.get('/:id', asyncHandler(UserController.getUserById));

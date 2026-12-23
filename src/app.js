@@ -6,7 +6,7 @@ const rateLimit = require("express-rate-limit");
 
 const userRoutes = require("./routes/user.routes");
 
-const {notFound, errorHandler} = require("./middlewares/error.middleware");
+const {notFound, errorHandler} = require("./middleware/error.middleware");
 
 const app = express();
 
