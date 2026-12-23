@@ -8,6 +8,13 @@ app.get("/api/getAllUsers", (req, res) => {
     res.json(users);
 });
 
+app.use(expressc.urlencoded({ extended: true }));
+app.use((req, res, next) => {
+    res.setHeader("Access-Control-Allow-Origin", "*");
+    res.setHeader("Access-Control-Allow-Methods", "GET, POST, PATCH, DELETE");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    next();
+}); 
 app.route("/api/getUser/:id")
                             .get((req, res) => {
                                 const userId = parseInt(req.params.id);
