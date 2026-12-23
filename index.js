@@ -22,7 +22,7 @@ app.route("/api/getUser/:id")
                                 if (!user) {
                                     return res.status(404).json({ error: "User not found" });
                                 }
-                                res.json(user);
+                                res.status(200).json(user);
                             })
                             .patch((req, res) => {
                                 const userId = parseInt(req.params.id);
@@ -31,7 +31,7 @@ app.route("/api/getUser/:id")
                                     return res.status(404).json({ error: "User not found" });
                                 }
                                 Object.assign(users[userIndex], req.body);
-                                res.json(users[userIndex]);
+                                res.status(200).json(users[userIndex]);
                             })
                             .delete((req, res) => {
                                 const userId = parseInt(req.params.id);
@@ -40,7 +40,7 @@ app.route("/api/getUser/:id")
                                     return res.status(404).json({ error: "User not found" });
                                 }
                                 users.splice(userIndex, 1);
-                                res.json({ message: "User deleted successfully" });
+                                res.status(200).json({ message: "User deleted successfully" });
                             });
 app.post("/api/addUser", (req, res) => {
     const newUser = req.body;
@@ -51,7 +51,7 @@ app.post("/api/addUser", (req, res) => {
             return res.status(500).json({ error: "Failed to add user" });
         }
 });
-    res.json({ message: "User added successfully", user: newUser });
+    res.status(201).json({ message: "User added successfully", user: newUser });
 });
 
 app.listen(port, () => {
