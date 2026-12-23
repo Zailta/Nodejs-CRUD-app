@@ -31,7 +31,10 @@ exports.updateUser = asyncHandler(async (req, res) => {
     if (!updatedUser) {
         return res.status(404).json({ message: "User not found" });
     }
-    res.status(200).json(updatedUser);
+    res.status(200).json({
+        message: "User updated successfully",
+        user: updatedUser
+    });
 });
 
 exports.deleteUser = asyncHandler(async (req, res) => {
@@ -39,5 +42,7 @@ exports.deleteUser = asyncHandler(async (req, res) => {
     if (!deletedUser) {
         return res.status(404).json({ message: "User not found" });
     }
-    res.status(200).json({ message: "User deleted successfully" });
+    res.status(200).json({
+        message: "User deleted successfully"
+    });
 });
